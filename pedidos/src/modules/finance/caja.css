@@ -1,0 +1,39 @@
+/* Caja de hoy — botones grandes y pocas palabras */
+.caja { gap: 14px; }
+.caja-open { display: flex; flex-direction: column; gap: 10px; }
+.caja-money { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.caja-money div { background: var(--surface); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); }
+.caja-money span { font-size: .85rem; font-weight: 600; color: var(--ink-soft); }
+.caja-money b { display: block; font-family: var(--f-head); font-size: 2rem; line-height: 1.1; color: var(--verde-hondo); }
+.caja-io { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.caja-io button { border: 0; border-radius: 20px; padding: 18px 8px; min-height: 104px; color: #fff; font-family: var(--f-head); text-transform: uppercase; font-size: 1.4rem; line-height: 1.05; cursor: pointer; box-shadow: var(--shadow); }
+.caja-io button span { display: block; font-size: 2rem; line-height: 1; }
+.caja-io .in { background: var(--verde); }
+.caja-io .out { background: #B3261E; }
+.caja-movs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.caja-movs li { background: var(--surface); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+.caja-movs .ic { font-size: 1.3rem; flex: none; }
+.caja-movs .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.caja-movs small { color: var(--ink-soft); font-weight: 500; }
+.caja-movs b { font-family: var(--f-head); font-size: 1.3rem; flex: none; }
+.caja-movs b.in { color: var(--verde); }
+.caja-movs b.out { color: #B3261E; }
+.caja-close { background: var(--ciruela) !important; flex: none; width: 100%; }
+.caja-q { margin: 4px 0 0; font-weight: 700; }
+.caja-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.caja-chips button { border: 2px solid var(--line); background: var(--surface); border-radius: 999px; padding: 10px 14px; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; min-height: 46px; }
+.caja-chips button.on { border-color: var(--verde); background: var(--brote-soft); color: var(--verde-hondo); }
+/* Gasto: los motivos como botones grandes, de a dos */
+.caja-chips.tiles { display: grid; grid-template-columns: 1fr 1fr; }
+.caja-chips.tiles button { display: flex; align-items: center; gap: 8px; border-radius: 16px; padding: 8px 12px; min-height: 58px; text-align: left; line-height: 1.15; font-size: 1rem; }
+.caja-chips.tiles button span { font-size: 1.5rem; flex: none; }
+.caja-save { position: sticky; bottom: 0; z-index: 1; margin: 0 -16px calc(-22px - var(--safe-b)); padding: 10px 16px calc(14px + var(--safe-b)); background: var(--surface); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.caja-save > div { display: flex; gap: 8px; }
+.caja-save .bbig { flex: 1 1 0; min-width: 0; }
+.caja-save .bbig.ghost { font-size: 1.05rem; }
+.bbig.out { background: #B3261E; }
+.bbig:disabled { opacity: .5; }
+.caja-movs .orphan { font-style: normal; font-size: .8rem; font-weight: 700; color: #B3261E; }
+.caja-movs .icon-btn { flex: none; color: var(--ink-soft); }
+.caja-opened { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+.caja-closed { margin: 0; }

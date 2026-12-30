@@ -1,0 +1,138 @@
+/* =========================================================
+   Alimentos Saludables · estilos base (tokens del manual de marca)
+   Para cambiar colores o fuentes de toda la web, editá solo :root.
+   ========================================================= */
+:root {
+  /* Colores de marca */
+  --ciruela: #4A1B33;
+  --verde: #2F6B1E;
+  --verde-hondo: #1E4012;
+  --brote: #C5D9A4;
+  --brote-soft: #E6EFD9;
+  --niebla: #F0F2EC;
+  --blanco: #FFFFFF;
+  --tomate: #E3001B;
+  --morron: #F4D500;
+  --zanahoria: #EE5C00;
+  --manzana: #009F24;
+  --berenjena: #460052;
+
+  /* Roles */
+  --bg: var(--niebla);
+  --surface: var(--blanco);
+  --ink: #23261F;
+  --ink-soft: #5B6355;
+  --line: #DCE1D4;
+  --accent: var(--verde);
+  --title: var(--ciruela);
+  --danger: #B3261E;
+  --ok: var(--verde);
+
+  /* Tipografía */
+  --f-script: 'Yellowtail', 'Brush Script MT', cursive;
+  --f-head: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --f-body: 'Barlow', 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* Formas */
+  --r-sm: 10px;
+  --r: 16px;
+  --r-lg: 24px;
+  --shadow: 0 1px 2px rgba(30, 64, 18, .06), 0 6px 20px rgba(30, 64, 18, .08);
+  --shadow-lg: 0 10px 40px rgba(30, 64, 18, .18);
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --maxw: 1180px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent); }
+h1, h2, h3, h4 { font-family: var(--f-head); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--title); }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.script { font-family: var(--f-script); font-weight: 400; }
+.muted { color: var(--ink-soft); }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 10px 20px; border-radius: 999px; border: 0;
+  background: var(--accent); color: #fff; font-family: var(--f-head); font-weight: 700;
+  font-size: 1.1rem; letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
+  transition: transform .12s ease, filter .12s ease, background .12s ease;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; transform: none; }
+.btn.block { width: 100%; }
+.btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.btn.soft { background: var(--brote-soft); color: var(--verde-hondo); }
+.btn.danger { background: var(--danger); }
+.btn.wa { background: #1F8F4E; }
+.btn.lg { min-height: 58px; font-size: 1.25rem; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+}
+
+/* Chips de etiquetas */
+.tag-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 6px; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; line-height: 1.2; white-space: nowrap;
+}
+
+/* Formularios */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > span, .field > label { font-weight: 600; }
+.field small { color: var(--ink-soft); }
+.input, .select, .textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--surface); font-size: 1rem;
+}
+.textarea { min-height: 90px; resize: vertical; }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--brote); }
+.input.err { border-color: var(--danger); }
+.err-msg { color: var(--danger); font-size: .9rem; font-weight: 600; }
+
+/* Opciones tipo tarjeta (radio / checkbox grandes) */
+.choice {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 54px;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer;
+}
+.choice:has(input:checked) { border-color: var(--accent); background: var(--brote-soft); }
+.choice input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; margin: 0; }
+.choice .grow { flex: 1; min-width: 0; }
+.choice .price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Avisos flotantes */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + var(--safe-b) + var(--tabbar-h, 0px)); transform: translateX(-50%);
+  z-index: 100; background: var(--verde-hondo); color: #fff; padding: 14px 22px; border-radius: 999px;
+  font-weight: 600; box-shadow: var(--shadow-lg); display: flex; gap: 10px; align-items: center;
+  max-width: calc(100vw - 32px); animation: toast-in .2s ease;
+}
+.toast.error { background: var(--danger); }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+.spinner { width: 36px; height: 36px; border-radius: 50%; border: 4px solid var(--brote); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.center-screen { min-height: 60vh; display: grid; place-items: center; gap: 16px; text-align: center; padding: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* versión de estilos (cambiarla fuerza a los navegadores a bajar el diseño de nuevo) */
+:root { --estilos-version: 2; }

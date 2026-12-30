@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2F6B1E" />
+    <meta name="description" content="Alimentos Saludables · Menús caseros y saludables en Monteros. Elegí tu menú y pedí por WhatsApp." />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // El panel se instala como su propia app (abre directo en /admin). Se guarda el aviso de "instalar" para el botón del menú.
+      if (location.pathname.indexOf('/admin') === 0) {
+        document.querySelector('link[rel="manifest"]').href = '/manifest-admin.webmanifest'
+        document.querySelector('meta[name="apple-mobile-web-app-title"]') || document.head.insertAdjacentHTML('beforeend', '<meta name="apple-mobile-web-app-title" content="Panel" /><meta name="apple-mobile-web-app-capable" content="yes" />')
+      }
+      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installPrompt = e; window.dispatchEvent(new Event('as-installable')) })
+    </script>
+    <meta property="og:title" content="Alimentos Saludables · Pedí tu menú" />
+    <meta property="og:description" content="Menús caseros y saludables en Monteros. Elegí y pedí por WhatsApp." />
+    <meta property="og:image" content="/icon-512.png" />
+    <title>Alimentos Saludables · Pedí tu menú</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
